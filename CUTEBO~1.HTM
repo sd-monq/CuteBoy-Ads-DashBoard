@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CuteBoy Ads — Meta Ads Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Sarabun", Roboto, sans-serif;
+  background: #f6f7f9;
+  color: #1d2129;
+  font-size: 14px;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 20px; }
+.head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:4px; }
+h1 { font-size: 20px; margin: 0; }
+.sub { color:#65676b; font-size:13px; margin: 2px 0 16px; }
+select { font-size:13px; padding:6px 10px; border:1px solid #ccd0d5; border-radius:8px; background:#fff; }
+.kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:12px; margin-bottom:18px; }
+.kpi { background:#fff; border:1px solid #e4e6eb; border-radius:12px; padding:14px 16px; }
+.kpi .lbl { color:#65676b; font-size:12px; }
+.kpi .val { font-size:22px; font-weight:700; margin-top:4px; }
+.kpi .note { font-size:11px; color:#8a8d91; margin-top:2px; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:18px; }
+@media (max-width:760px){ .grid2 { grid-template-columns:1fr; } }
+.card { background:#fff; border:1px solid #e4e6eb; border-radius:12px; padding:16px; }
+.card h2 { font-size:14px; margin:0 0 12px; }
+.chartbox { position:relative; height:240px; }
+.insights .item { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid #f0f1f3; }
+.insights .item:last-child { border-bottom:none; }
+.dot { width:10px; height:10px; border-radius:50%; margin-top:5px; flex:0 0 auto; }
+.dot.red{background:#e41e3f;} .dot.amber{background:#f5a623;} .dot.green{background:#2e7d32;} .dot.blue{background:#1877f2;}
+.insights .t { font-weight:600; }
+.insights .d { color:#444; font-size:13px; }
+table { width:100%; border-collapse:collapse; font-size:12.5px; }
+th,td { padding:7px 8px; text-align:right; border-bottom:1px solid #f0f1f3; white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; white-space:normal; }
+th { color:#65676b; font-weight:600; cursor:pointer; user-select:none; position:sticky; top:0; background:#fff; }
+th:hover { color:#1877f2; }
+.tablewrap { background:#fff; border:1px solid #e4e6eb; border-radius:12px; padding:16px; max-height:460px; overflow:auto; }
+.badge { font-size:10px; padding:2px 7px; border-radius:10px; font-weight:600; }
+.b-active{ background:#e3f3e6; color:#2e7d32; }
+.b-paused{ background:#eceef1; color:#65676b; }
+.roas-hi{ color:#2e7d32; font-weight:700; }
+.roas-lo{ color:#e41e3f; font-weight:700; }
+.loading { text-align:center; padding:60px; color:#65676b; }
+.err { background:#fdecea; color:#b71c1c; padding:12px 16px; border-radius:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>CuteBoy Ads — Meta Ads Dashboard</h1>
+      <div class="sub" id="sub">กำลังโหลดข้อมูล…</div>
+    </div>
+    <select id="period">
+      <option value="this_year">ปีนี้ (This year)</option>
+      <option value="last_90d">90 วันล่าสุด</option>
+      <option value="last_30d">30 วันล่าสุด</option>
+      <option value="last_7d">7 วันล่าสุด</option>
+      <option value="this_month">เดือนนี้</option>
+    </select>
+  </div>
+
+  <div id="content"><div class="loading">⏳ กำลังดึงข้อมูลจาก Meta Ads…</div></div>
+</div>
+
+<script>
+const ACCOUNT = "235336086497822";
+const TOOL = "mcp__77decfdd-4050-4738-869c-54d09d15b9b2__ads_get_ad_entities";
+
+const num = s => { if(s==null) return 0; const m=String(s).replace(/[^\d.\-]/g,''); return m===''?0:parseFloat(m); };
+const fmtB = n => '฿'+Math.round(n).toLocaleString();
+const fmtN = n => Math.round(n).toLocaleString();
+
+function parseRes(r){
+  let sc = r.structuredContent;
+  if(!sc && r.content && r.content[0] && r.content[0].text){ try{ sc = JSON.parse(r.content[0].text); }catch(e){} }
+  if(!sc) return [];
+  let ents = sc.ad_entities;
+  if(typeof ents === 'string'){ try{ ents = JSON.parse(ents); }catch(e){ ents=[]; } }
+  return ents||[];
+}
+
+async function load(period){
+  document.getElementById('content').innerHTML='<div class="loading">⏳ กำลังดึงข้อมูล…</div>';
+  document.getElementById('sub').textContent='กำลังโหลดข้อมูล…';
+  try{
+    const [accR, campR] = await Promise.all([
+      window.cowork.callMcpTool(TOOL, { ad_account_id:ACCOUNT, level:"account", date_preset:period,
+        fields:["id","name","spend","impressions","reach","clicks","ctr","cpc","cpm","frequency","purchase_roas","actions:omni_purchase","actions:link_click","actions:page_engagement"] }),
+      window.cowork.callMcpTool(TOOL, { ad_account_id:ACCOUNT, level:"campaign", date_preset:period,
+        fields:["id","name","objective","effective_status","spend","impressions","clicks","ctr","cpc","cpm","frequency","purchase_roas","actions:omni_purchase"],
+        sort:"spend_descending", limit:50 })
+    ]);
+    const acc = parseRes(accR)[0] || {};
+    const camps = parseRes(campR).map(e=>({
+      name:e.name||'', obj:e.objective||'', status:e.effective_status||'',
+      spend:num(e.amount_spent ?? e.spend), impr:num(e.impressions), ctr:num(e.ctr),
+      cpc:num(e.cpc), cpm:num(e.cpm), freq:num(e.frequency), roas:num(e.purchase_roas),
+      purch:num(e['actions:omni_purchase'])
+    }));
+    render(acc, camps, period);
+  }catch(err){
+    document.getElementById('content').innerHTML='<div class="err">โหลดข้อมูลไม่สำเร็จ: '+(err&&err.message||err)+'</div>';
+  }
+}
+
+function genInsights(acc, camps){
+  const out=[];
+  const accRoas = num(acc.purchase_roas);
+  const accFreq = num(acc.frequency);
+  const active = camps.filter(c=>c.status==='ACTIVE');
+  const isAware = c => /awar|awer/i.test(c.obj) || /awere?ness/i.test(c.name);
+  const drain = active.filter(c=>isAware(c) && c.roas<1);
+  const drainSpend = drain.reduce((s,c)=>s+c.spend,0);
+  if(drain.length){
+    out.push({c:'red',t:`มี ${drain.length} แคมเปญ Awareness/Live ที่ยัง Active แต่ ROAS < 1`,
+      d:`รวมงบ ${fmtB(drainSpend)} ที่แทบไม่สร้างยอดขายคืน นี่คือจุดรั่วงบหลัก ควรปิดหรือเปลี่ยนวัตถุประสงค์เป็น Conversion / เพิ่ม CTA ที่นำไปสู่การซื้อ`});
+  }
+  const fatigue = active.filter(c=>c.freq>=5).sort((a,b)=>b.freq-a.freq);
+  if(accFreq>=5 || fatigue.length){
+    out.push({c:'amber',t:`Frequency เฉลี่ยทั้งบัญชี ${accFreq.toFixed(1)} — เริ่มมีอาการ ad fatigue`,
+      d:`ผู้ชมเห็นโฆษณาซ้ำบ่อย${fatigue.length?` (เช่น ${fatigue[0].name.slice(0,30)}… freq ${fatigue[0].freq.toFixed(1)})`:''} ควรรีเฟรชครีเอทีฟใหม่ หรือขยาย/เปลี่ยนกลุ่มเป้าหมายเพื่อลด CPM และคงยอดขาย`});
+  }
+  const pausedStars = camps.filter(c=>c.status==='PAUSED' && c.roas>=6 && c.spend>=5000).sort((a,b)=>b.roas-a.roas).slice(0,3);
+  if(pausedStars.length){
+    out.push({c:'green',t:`${pausedStars.length} แคมเปญ Conversion ROAS สูงถูก "Paused" อยู่`,
+      d:`เช่น ${pausedStars.map(c=>c.name.slice(0,22)+'… (ROAS '+c.roas.toFixed(1)+')').join(', ')} — ถ้าสินค้า/โปรยังขายได้ ควรพิจารณาเปิดซ้ำหรือทำซ้ำโครงสร้างนี้กับแคมเปญใหม่`});
+  }
+  const winners = active.filter(c=>!isAware(c) && c.roas>=5).sort((a,b)=>b.roas-a.roas).slice(0,3);
+  if(winners.length){
+    out.push({c:'blue',t:`แคมเปญ Active ที่ทำกำไรดีแต่ใช้งบน้อย — ควรเพิ่มงบ (scale)`,
+      d:`${winners.map(c=>c.name.slice(0,24)+'… (ROAS '+c.roas.toFixed(1)+', งบ '+fmtB(c.spend)+')').join(', ')} ค่อยๆ เพิ่มงบ 15–20%/สัปดาห์เพื่อรักษาประสิทธิภาพ`});
+  }
+  out.push({c: accRoas>=4?'green':'amber', t:`ROAS รวมทั้งบัญชี ${accRoas.toFixed(2)}x`,
+    d: accRoas>=4? 'ภาพรวมแข็งแรง — ทุก 1 บาทที่จ่ายได้ยอดขายกลับมา '+accRoas.toFixed(2)+' บาท การโยกงบจาก Awareness ที่ขาดทุนไปยัง Conversion จะดันตัวเลขนี้ขึ้นอีก' : 'ยังพอมีกำไรแต่ควรปรับโครงสร้างงบ'});
+  return out;
+}
+
+function render(acc, camps, period){
+  const spend=num(acc.spend ?? acc.amount_spent);
+  const roas=num(acc.purchase_roas);
+  const revenue=spend*roas;
+  const kpis=[
+    {lbl:'งบที่ใช้ (Spend)', val:fmtB(spend)},
+    {lbl:'ยอดขายโดยประมาณ', val:fmtB(revenue), note:'Spend × ROAS'},
+    {lbl:'ROAS', val:roas.toFixed(2)+'x'},
+    {lbl:'การซื้อ (Purchases)', val:fmtN(num(acc['actions:omni_purchase']))},
+    {lbl:'Impressions', val:fmtN(num(acc.impressions))},
+    {lbl:'Reach', val:fmtN(num(acc.reach))},
+    {lbl:'CTR', val:num(acc.ctr).toFixed(2)+'%'},
+    {lbl:'CPC', val:'฿'+num(acc.cpc).toFixed(2)},
+    {lbl:'CPM', val:'฿'+num(acc.cpm).toFixed(2)},
+    {lbl:'Frequency', val:num(acc.frequency).toFixed(2), note: num(acc.frequency)>=5?'⚠ สูง':'ปกติ'},
+  ];
+  const insights=genInsights(acc,camps);
+
+  let html='<div class="kpis">';
+  kpis.forEach(k=>{ html+=`<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div>${k.note?`<div class="note">${k.note}</div>`:''}</div>`; });
+  html+='</div>';
+
+  html+='<div class="card insights" style="margin-bottom:18px"><h2>💡 Insight: ควรปรับปรุงตรงไหน</h2>';
+  insights.forEach(i=>{ html+=`<div class="item"><span class="dot ${i.c}"></span><div><div class="t">${i.t}</div><div class="d">${i.d}</div></div></div>`; });
+  html+='</div>';
+
+  html+='<div class="grid2">';
+  html+='<div class="card"><h2>งบประมาณตามวัตถุประสงค์</h2><div class="chartbox"><canvas id="objChart"></canvas></div></div>';
+  html+='<div class="card"><h2>Top 8 แคมเปญ: งบ vs ROAS</h2><div class="chartbox"><canvas id="campChart"></canvas></div></div>';
+  html+='</div>';
+
+  html+='<div class="tablewrap"><h2 style="margin:0 0 12px;font-size:14px">รายละเอียดแคมเปญ ('+camps.length+')</h2><table id="ctab"><thead><tr>'+
+    ['แคมเปญ','สถานะ','งบ','ROAS','CTR%','CPC','Freq','ซื้อ'].map((h,i)=>`<th data-i="${i}">${h}</th>`).join('')+
+    '</tr></thead><tbody></tbody></table></div>';
+
+  document.getElementById('content').innerHTML=html;
+  document.getElementById('sub').textContent=`${acc.date_start||''} – ${acc.date_stop||''} · บัญชี CuteBoy Ads · อัปเดตสด`;
+
+  const isAware = c => /awar|awer/i.test(c.obj) || /awere?ness/i.test(c.name);
+  const convSpend=camps.filter(c=>!isAware(c)).reduce((s,c)=>s+c.spend,0);
+  const awareSpend=camps.filter(c=>isAware(c)).reduce((s,c)=>s+c.spend,0);
+  new Chart(document.getElementById('objChart'),{type:'doughnut',
+    data:{labels:['Conversion (ขายของ)','Awareness/Live'],datasets:[{data:[convSpend,awareSpend],backgroundColor:['#1877f2','#f5a623']}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'},
+      tooltip:{callbacks:{label:c=>c.label+': '+fmtB(c.parsed)+' ('+Math.round(c.parsed/(convSpend+awareSpend)*100)+'%)'}}}}});
+
+  const top=[...camps].sort((a,b)=>b.spend-a.spend).slice(0,8);
+  new Chart(document.getElementById('campChart'),{type:'bar',
+    data:{labels:top.map(c=>c.name.replace(/Meta_/,'').slice(0,16)),
+      datasets:[
+        {label:'งบ (฿)',data:top.map(c=>c.spend),backgroundColor:'#1877f2',yAxisID:'y'},
+        {label:'ROAS',data:top.map(c=>c.roas),type:'line',borderColor:'#e41e3f',backgroundColor:'#e41e3f',yAxisID:'y1'}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},
+      scales:{y:{position:'left',title:{display:true,text:'งบ ฿'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'ROAS'}},
+        x:{ticks:{font:{size:9},maxRotation:60,minRotation:45}}}}});
+
+  const tbody=document.querySelector('#ctab tbody');
+  let sortI=2, sortDir=-1;
+  function draw(){
+    const rows=[...camps].sort((a,b)=>{
+      const map=[c=>c.name,c=>c.status,c=>c.spend,c=>c.roas,c=>c.ctr,c=>c.cpc,c=>c.freq,c=>c.purch];
+      const va=map[sortI](a),vb=map[sortI](b);
+      if(typeof va==='string') return sortDir*va.localeCompare(vb);
+      return sortDir*(va-vb);
+    });
+    tbody.innerHTML=rows.map(c=>{
+      const rc=c.roas>=4?'roas-hi':(c.roas<1?'roas-lo':'');
+      const bc=c.status==='ACTIVE'?'b-active':'b-paused';
+      return `<tr><td>${c.name.replace(/Meta_/,'')}</td><td><span class="badge ${bc}">${c.status}</span></td>`+
+        `<td>${fmtB(c.spend)}</td><td class="${rc}">${c.roas.toFixed(2)}</td><td>${c.ctr.toFixed(2)}</td>`+
+        `<td>฿${c.cpc.toFixed(2)}</td><td>${c.freq.toFixed(1)}</td><td>${fmtN(c.purch)}</td></tr>`;
+    }).join('');
+  }
+  document.querySelectorAll('#ctab th').forEach(th=>th.onclick=()=>{
+    const i=+th.dataset.i; if(i===sortI) sortDir*=-1; else {sortI=i; sortDir=(i===0?1:-1);} draw();
+  });
+  draw();
+}
+
+const sel=document.getElementById('period');
+const saved=localStorage.getItem('cb_period'); if(saved) sel.value=saved;
+sel.onchange=()=>{ localStorage.setItem('cb_period',sel.value); load(sel.value); };
+load(sel.value);
+</script>
+</body>
+</html>
