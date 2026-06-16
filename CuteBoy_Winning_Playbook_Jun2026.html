@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>CuteBoy Winning Playbook — June 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Sukhumvit Set', 'Noto Sans Thai', sans-serif;
+  background: #f5f5f7; color: #1a1a1a; line-height: 1.6; padding: 30px 20px;
+}
+.container { max-width: 1100px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white; padding: 40px; border-radius: 16px; margin-bottom: 24px; }
+header h1 { font-size: 32px; margin-bottom: 8px; }
+header p { opacity: 0.85; font-size: 15px; }
+.badges { margin-top: 16px; }
+.badge { display: inline-block; padding: 4px 10px; background: rgba(255,255,255,0.15); border-radius: 999px; font-size: 12px; margin-right: 6px; }
+.section {
+  background: white; padding: 32px; border-radius: 16px; margin-bottom: 20px;
+  border: 1px solid #e5e5e7; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.section h2 { font-size: 22px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.section h2 .num { background: #1a1a1a; color: white; width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.section .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+.section h3 { font-size: 16px; margin: 20px 0 10px; color: #1a1a1a; }
+.section p { margin-bottom: 12px; font-size: 14px; }
+.section ul, .section ol { margin: 8px 0 16px 24px; font-size: 14px; }
+.section li { margin-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+th { background: #f0f0f2; padding: 10px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; }
+td { padding: 10px; border-bottom: 1px solid #eee; }
+tr:hover td { background: #fafafa; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.tag-hero { background: #d4f8d4; color: #0a6f0a; }
+.tag-good { background: #e0f2fe; color: #0369a1; }
+.tag-warn { background: #fef3c7; color: #92400e; }
+.tag-bad { background: #fee2e2; color: #991b1b; }
+.callout { background: linear-gradient(to right, #fff8e1 0%, #fff 100%); border-left: 4px solid #f59e0b; padding: 14px 18px; border-radius: 8px; margin: 14px 0; font-size: 14px; }
+.callout-success { background: linear-gradient(to right, #d4f8d4 0%, #fff 100%); border-left-color: #0a6f0a; }
+.callout-action { background: linear-gradient(to right, #e0f2fe 0%, #fff 100%); border-left-color: #0369a1; }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+.kpi { background: #f8f8fa; padding: 14px; border-radius: 10px; border: 1px solid #eee; }
+.kpi-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.kpi-sub { font-size: 11px; color: #888; }
+.recipe-grid { display: grid; grid-template-columns: 220px 1fr; gap: 16px 24px; margin: 16px 0; padding: 16px; background: #fafafa; border-radius: 10px; }
+.recipe-label { font-weight: 600; color: #555; font-size: 13px; }
+.recipe-value { font-size: 14px; }
+.timeline { border-left: 3px solid #1a1a1a; padding-left: 20px; margin: 16px 0; }
+.timeline-item { margin-bottom: 18px; position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: -27px; top: 4px; width: 12px; height: 12px; background: #1a1a1a; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 2px #1a1a1a; }
+.timeline-day { font-size: 12px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+.timeline-title { font-weight: 600; font-size: 15px; margin: 4px 0 6px; }
+.timeline-body { font-size: 13px; color: #444; }
+.checklist { margin: 12px 0; }
+.checklist li { list-style: none; padding-left: 28px; position: relative; margin-bottom: 8px; font-size: 14px; }
+.checklist li::before { content: '☐'; position: absolute; left: 0; font-size: 18px; color: #888; }
+.footer { text-align: center; color: #888; font-size: 12px; padding: 20px; }
+@media print {
+  body { background: white; padding: 0; }
+  .section, header { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+  .timeline { break-inside: avoid; }
+}
+.print-btn {
+  position: fixed; bottom: 24px; right: 24px; background: #1a1a1a; color: white;
+  padding: 12px 20px; border-radius: 999px; border: none; font-size: 14px;
+  font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.print-btn:hover { background: #333; }
+@media print { .print-btn { display: none; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>🏆 CuteBoy Winning Playbook</h1>
+  <p>Creative Recipe · Audience Targeting · Scale Plan สำหรับ Q2 2026</p>
+  <div class="badges">
+    <span class="badge">Data: 2 มิ.ย. – 8 มิ.ย. 2026</span>
+    <span class="badge">Account: CuteBoy Ads</span>
+    <span class="badge">Owner: Mon (CuteBoy MKT)</span>
+  </div>
+</header>
+
+<!-- ============ EXECUTIVE SUMMARY ============ -->
+<div class="section">
+  <h2><span class="num">★</span>Executive Summary</h2>
+  <div class="sub">สรุปสถานะ 7 วันล่าสุด — เจอ winners 4 ตัวที่ scale ได้</div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Account ROAS (7d)</div>
+      <div class="kpi-value">3.5x</div>
+      <div class="kpi-sub">รวมทุก campaign</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Hero Campaigns ROAS</div>
+      <div class="kpi-value">21.1x</div>
+      <div class="kpi-sub">เฉพาะ 4 winners</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Top Ad Set ROAS</div>
+      <div class="kpi-value">64.42x</div>
+      <div class="kpi-sub">CB_MiTHChamp_Retarget</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Top Ad CTR</div>
+      <div class="kpi-value">11.57%</div>
+      <div class="kpi-sub">CB_MiTHChamp_Sale</div>
+    </div>
+  </div>
+
+  <div class="callout callout-success">
+    <strong>🚀 Account อยู่ใน momentum ขาขึ้น</strong> — 4 campaigns ใหม่ (MiTHChamp, 60/40, OG26, MiTHMeme refresh) สร้างยอด ฿221k ใน 3 วันสุดท้าย ใช้งบ ฿10k นี่คือเวลาที่ควร <strong>scale หนัก</strong> ไม่ใช่ optimize เล็กน้อย
+  </div>
+</div>
+
+<!-- ============ SECTION 1: CREATIVE RECIPE 60/40 ============ -->
+<div class="section">
+  <h2><span class="num">1</span>Creative Recipe: "Text/Image_60/40_1"</h2>
+  <div class="sub">Winning pattern ที่ใช้ทำซ้ำได้ — 4 versions ทุกตัว ROAS 12-26x</div>
+
+  <h3>📊 ทำไม template นี้ชนะ</h3>
+  <table>
+    <tr><th>Ad Variant</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>CTR</th></tr>
+    <tr><td>60/40_v3 (Sale)</td><td>฿1,060</td><td>฿27,513</td><td><span class="tag tag-hero">25.94x</span></td><td>2.11%</td></tr>
+    <tr><td>60/40_v4 (Retarget)</td><td>฿1,021</td><td>฿18,479</td><td><span class="tag tag-hero">18.09x</span></td><td>2.68%</td></tr>
+    <tr><td>60/40_v2 (20+)</td><td>฿1,052</td><td>฿16,555</td><td><span class="tag tag-hero">15.74x</span></td><td>2.13%</td></tr>
+    <tr><td>60/40_v1 (Fashion)</td><td>฿1,201</td><td>฿14,998</td><td><span class="tag tag-good">12.49x</span></td><td>2.34%</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Pattern หลัก:</strong> 4 variations ของครีเอทีฟตัวเดียว × 4 audiences ต่างกัน = ครีเอทีฟทำงานได้กับทุก audience = signal ว่า hook ตรงใจ broad
+  </div>
+
+  <h3>🎨 Recipe Specification (ใช้ทำ ads ตัวต่อไป)</h3>
+  <div class="recipe-grid">
+    <div class="recipe-label">Format Name</div>
+    <div class="recipe-value">Text/Image — Ratio 60:40</div>
+
+    <div class="recipe-label">Composition</div>
+    <div class="recipe-value">60% Text overlay + 40% Product image (ลองทั้ง split top/bottom และ left/right)</div>
+
+    <div class="recipe-label">Image Style</div>
+    <div class="recipe-value">รูปสินค้าเดี่ยว flat background สีตัด (ไม่ใช่ lifestyle photo) — ให้ text เป็นพระเอก</div>
+
+    <div class="recipe-label">Text Hierarchy</div>
+    <div class="recipe-value">1) Discount/Hook ใหญ่สุด (เช่น "ลด 40%" หรือ "SALE")<br>2) Product name<br>3) ราคา/CTA เล็กสุด</div>
+
+    <div class="recipe-label">Color Palette</div>
+    <div class="recipe-value">High contrast — พื้น+ตัวอักษรต้องตัดกันชัด เห็นได้ใน feed scroll เร็ว ๆ</div>
+
+    <div class="recipe-label">Copy Hook (ตัวอย่าง)</div>
+    <div class="recipe-value">"ลด XX%", "Flash Sale", "ราคาพิเศษ", "ลดสุดท้าย" + ระบุระยะเวลา</div>
+
+    <div class="recipe-label">CTA Button</div>
+    <div class="recipe-value">"ช้อปเลย" / "ดูสินค้า" — ห้ามใช้ "Learn More"</div>
+
+    <div class="recipe-label">Aspect Ratio</div>
+    <div class="recipe-value">1:1 (Feed) + 9:16 version สำหรับ Reels/Stories (-31% CPR ตาม Meta benchmark)</div>
+
+    <div class="recipe-label">Placements</div>
+    <div class="recipe-value">เปิด Advantage+ Placements ทั้งหมด — อย่าจำกัด</div>
+  </div>
+
+  <h3>✅ Checklist สำหรับ Creative Team</h3>
+  <ul class="checklist">
+    <li>ทำ Text/Image_60/40 อย่างน้อย 3 versions ต่อแคมเปญใหม่</li>
+    <li>เปลี่ยน hook + ราคา/discount แต่ <strong>คง layout เดิม</strong></li>
+    <li>ทดสอบ 60/40 ทั้ง horizontal split (60% text บน, 40% image ล่าง) และ vertical split</li>
+    <li>เตรียม 9:16 vertical version สำหรับ Reels (อันเดียวกัน, ปรับขนาด)</li>
+    <li>ระยะเวลาในข้อความควรชัด: "หมดเขต 30 มิ.ย." มากกว่า "วันนี้เท่านั้น"</li>
+    <li>ใส่ social proof ถ้ามี: "ขายแล้ว 1,000+", "ลูกค้ารีวิว ★★★★★"</li>
+  </ul>
+</div>
+
+<!-- ============ SECTION 2: AUDIENCE PLAYBOOK ============ -->
+<div class="section">
+  <h2><span class="num">2</span>Audience Targeting Playbook</h2>
+  <div class="sub">เจอ pattern: audience 4 ตัวเดิมใช้ได้กับทุก winning campaign</div>
+
+  <h3>🎯 4 Core Audiences ที่ใช้ในทุก hero campaign</h3>
+  <table>
+    <tr><th>Audience Name</th><th>ROAS เฉลี่ย</th><th>CTR เฉลี่ย</th><th>ลักษณะ (สันนิษฐาน)</th><th>เกรด</th></tr>
+    <tr>
+      <td><strong>Retarget</strong></td>
+      <td>~41x</td><td>7.1%</td>
+      <td>Custom Audience จาก Pixel (เคยเข้า web/ATC ใน 30-90 วัน)</td>
+      <td><span class="tag tag-hero">A+</span></td>
+    </tr>
+    <tr>
+      <td><strong>Sale</strong></td>
+      <td>~41x</td><td>6.8%</td>
+      <td>Custom จาก past purchasers / sale-seekers</td>
+      <td><span class="tag tag-hero">A+</span></td>
+    </tr>
+    <tr>
+      <td><strong>Fashion</strong></td>
+      <td>~20x</td><td>6.6%</td>
+      <td>Interest-based (Fashion, Streetwear, Sneakers)</td>
+      <td><span class="tag tag-good">A</span></td>
+    </tr>
+    <tr>
+      <td><strong>20+</strong></td>
+      <td>~19x</td><td>5.6%</td>
+      <td>Broad: อายุ 20+ + general interest stack</td>
+      <td><span class="tag tag-good">A</span></td>
+    </tr>
+  </table>
+
+  <div class="callout callout-success">
+    <strong>💡 Insight:</strong> ลำดับ ROAS ตรงกันใน 2 campaigns (MiTHChamp + 60/40): <strong>Retarget ≥ Sale &gt; Fashion &gt; 20+</strong><br>
+    แปลว่า audience structure ที่ใช้ได้ผลแน่นอน — ทุก campaign ใหม่ใช้ 4 ตัวนี้ตั้งแต่ launch
+  </div>
+
+  <h3>📋 Standard Ad Set Setup Template</h3>
+  <div class="recipe-grid">
+    <div class="recipe-label">Campaign Objective</div>
+    <div class="recipe-value">Sales (Conversion) — เลือก Purchase event</div>
+
+    <div class="recipe-label">CBO/ABO</div>
+    <div class="recipe-value">CBO (Campaign Budget Optimization) — ปล่อย Meta จัดสรรเอง</div>
+
+    <div class="recipe-label">Ad Set #1: Retarget</div>
+    <div class="recipe-value">Custom Audience: Website visitors 30d + ATC 30d + Initiate Checkout 30d (รวมกัน)<br>Exclude: Past purchasers 30d</div>
+
+    <div class="recipe-label">Ad Set #2: Sale</div>
+    <div class="recipe-value">Custom Audience: Past purchasers 90d + Lookalike 1% จาก purchasers</div>
+
+    <div class="recipe-label">Ad Set #3: Fashion</div>
+    <div class="recipe-value">Interest: Fashion, Streetwear, Sneakers, Online shopping, อายุ 18-44, เพศ All</div>
+
+    <div class="recipe-label">Ad Set #4: 20+</div>
+    <div class="recipe-value">Broad: อายุ 20-55, Advantage+ Audience ON, ประเทศ ไทย</div>
+
+    <div class="recipe-label">Budget per Ad Set</div>
+    <div class="recipe-value">เริ่ม ฿200/วัน ทุก ad set (รวม ฿800/วัน/campaign) แล้วค่อย scale ตัวที่ ROAS &gt; 3x</div>
+
+    <div class="recipe-label">Placements</div>
+    <div class="recipe-value">Advantage+ Placements (ทุก placement)</div>
+
+    <div class="recipe-label">Delivery Optimization</div>
+    <div class="recipe-value">Conversions — 7-day click + 1-day view</div>
+  </div>
+
+  <h3>⚠️ Audience Health Alert</h3>
+  <table>
+    <tr><th>Audience</th><th>ปัญหา</th><th>Action</th></tr>
+    <tr>
+      <td>CB_MiTHMeme_LAL1%</td>
+      <td>Meta แจ้ง "audience size 1,000-1,000" = แคบเกินไป</td>
+      <td>เปิด LAL 2-3% เพิ่ม + เปิด Advantage+ Expansion</td>
+    </tr>
+    <tr>
+      <td>CB_MiTHMeme_Gamer</td>
+      <td>Freq 1.70 ใน 7d = เริ่มกระทบ</td>
+      <td>Refresh creative ใน 14 วัน หรือ duplicate ad set</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ============ SECTION 3: SCALE PLAN MiTHChamp ============ -->
+<div class="section">
+  <h2><span class="num">3</span>Scale Plan: MiTHChamp (4 Weeks)</h2>
+  <div class="sub">campaign ใหม่ที่มี ROAS 40x + CTR 10% — scale หนักทันที</div>
+
+  <h3>📊 Baseline (7 วันแรก)</h3>
+  <table>
+    <tr><th>Ad Set</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>CTR</th><th>Reach</th></tr>
+    <tr>
+      <td>CB_MiTHChamp_Retarget</td>
+      <td>฿186</td><td>฿11,966</td>
+      <td><span class="tag tag-hero">64.42x</span></td><td>11.56%</td><td>4,742</td>
+    </tr>
+    <tr>
+      <td>CB_MiTHChamp_Sale</td>
+      <td>฿212</td><td>฿11,998</td>
+      <td><span class="tag tag-hero">56.50x</span></td><td>11.57%</td><td>7,220</td>
+    </tr>
+    <tr>
+      <td>CB_MiTHChamp_Fashion</td>
+      <td>฿201</td><td>฿5,534</td>
+      <td><span class="tag tag-hero">27.48x</span></td><td>10.83%</td><td>6,649</td>
+    </tr>
+    <tr>
+      <td>CB_MiTHChamp_20+</td>
+      <td>฿314</td><td>฿7,245</td>
+      <td><span class="tag tag-hero">23.04x</span></td><td>8.97%</td><td>11,108</td>
+    </tr>
+    <tr>
+      <td><strong>รวม</strong></td>
+      <td><strong>฿913</strong></td>
+      <td><strong>฿36,744</strong></td>
+      <td><strong>40.21x</strong></td>
+      <td><strong>10.43%</strong></td>
+      <td><strong>29,719</strong></td>
+    </tr>
+  </table>
+
+  <div class="callout callout-success">
+    <strong>โอกาส:</strong> Reach รวมแค่ 30k จาก audience pool หลายแสน — มี runway ให้ scale อีก 10-20 เท่าก่อนชน frequency wall
+  </div>
+
+  <h3>📅 4-Week Scale Roadmap</h3>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-day">Week 1 · 9-15 มิ.ย.</div>
+      <div class="timeline-title">เพิ่มงบ ×3 + เปิด LAL audiences</div>
+      <div class="timeline-body">
+        <strong>Budget:</strong> ฿900/วัน → <strong>฿2,700/วัน</strong> (campaign-level CBO)<br>
+        <strong>Actions:</strong>
+        <ul>
+          <li>เพิ่ม budget แบบ +20% ทุก 24 ชม. (ห้ามกระโดดทีเดียว — Meta จะ reset learning)</li>
+          <li>Duplicate Retarget + Sale ad sets แล้วเปิด LAL 1% และ LAL 3% เพิ่ม</li>
+          <li>Monitor: ROAS ต้อง &gt; 10x ตลอดสัปดาห์, freq &lt; 2.5</li>
+        </ul>
+        <strong>Target:</strong> Revenue ฿200k+ / Spend ฿18.9k → ROAS 10.5x
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-day">Week 2 · 16-22 มิ.ย.</div>
+      <div class="timeline-title">Scale ×2 + ทดสอบ creative variations</div>
+      <div class="timeline-body">
+        <strong>Budget:</strong> ฿2,700/วัน → <strong>฿5,400/วัน</strong><br>
+        <strong>Actions:</strong>
+        <ul>
+          <li>เพิ่ม 2 creative variations ในแต่ละ ad set (ใช้ recipe 60/40 จาก section 1)</li>
+          <li>เปิด Reels 9:16 version (Meta benchmark -31% CPR)</li>
+          <li>ถ้า freq เกิน 3.0 บน Retarget → ขยาย window จาก 30d เป็น 60d</li>
+          <li>เริ่ม branded recall test: ดู ROAS ของ Sale audience ว่ายังขึ้นไหม</li>
+        </ul>
+        <strong>Target:</strong> Revenue ฿350k+ / Spend ฿37.8k → ROAS 9.3x
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-day">Week 3 · 23-29 มิ.ย.</div>
+      <div class="timeline-title">Geographic + Platform expansion</div>
+      <div class="timeline-body">
+        <strong>Budget:</strong> ฿5,400/วัน → <strong>฿8,000/วัน</strong><br>
+        <strong>Actions:</strong>
+        <ul>
+          <li>ทดสอบ Advantage+ Shopping Campaign (ASC) — copy structure ของ MiTHChamp</li>
+          <li>เปิด Instagram Shopping placement</li>
+          <li>เริ่มทำ partnership ad กับ influencer (Meta แนะนำ -19% CPR)</li>
+          <li>วัด CAC ใหม่ — ถ้า &lt; ฿300 ต่อ purchase = scale ต่อได้</li>
+        </ul>
+        <strong>Target:</strong> Revenue ฿480k+ / Spend ฿56k → ROAS 8.5x
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-day">Week 4 · 30 มิ.ย. - 6 ก.ค.</div>
+      <div class="timeline-title">Stabilize + เตรียม July campaign</div>
+      <div class="timeline-body">
+        <strong>Budget:</strong> ฿8,000/วัน (stable)<br>
+        <strong>Actions:</strong>
+        <ul>
+          <li>หยุดเพิ่ม budget — ปล่อย Meta learning settle</li>
+          <li>Refresh creative ทั้งหมด (สมัยนี้ ad fatigue กระทบเร็ว)</li>
+          <li>Plan campaign กรกฎาคม: Mid-year sale / Back-to-school</li>
+          <li>Audit ROAS รายวัน — ถ้าลง 2 วันติดให้ลด budget 20%</li>
+        </ul>
+        <strong>Target:</strong> รวม 4 สัปดาห์ Revenue &gt; ฿1.3M / Spend ~฿170k → blended ROAS 7.6x
+      </div>
+    </div>
+
+  </div>
+
+  <h3>🚨 Stop Rules (อย่า scale ต่อถ้า...)</h3>
+  <ul class="checklist">
+    <li>ROAS ลดต่ำกว่า 5x ติดต่อกัน 3 วัน → ลด budget กลับ -30%</li>
+    <li>Frequency เกิน 4.0 บน Retarget audience → ขยาย window หรือ pause</li>
+    <li>CTR ตกต่ำกว่า 5% บน MiTHChamp ad sets → refresh creative</li>
+    <li>CAC สูงกว่า ฿500/purchase → pause + วิเคราะห์ landing page</li>
+    <li>Meta แจ้ง "Audience saturated" → เปิด audience ใหม่ทันที</li>
+  </ul>
+</div>
+
+<!-- ============ ACTION ITEMS THIS WEEK ============ -->
+<div class="section">
+  <h2><span class="num">→</span>This Week Action Items (9-15 มิ.ย.)</h2>
+  <div class="sub">ลำดับสิ่งที่ควรทำตามวัน</div>
+
+  <h3>Monday 9 มิ.ย.</h3>
+  <ul class="checklist">
+    <li>เพิ่ม budget MiTHChamp ฿900 → ฿1,300/วัน (+44%)</li>
+    <li>ปิด "New Engagement Ad" ทั้ง 2 ตัว (sunk ฿6,000)</li>
+    <li>Duplicate CB_MiTHChamp_Retarget ad set เปิด LAL 1% เพิ่ม</li>
+  </ul>
+
+  <h3>Tuesday 10 มิ.ย.</h3>
+  <ul class="checklist">
+    <li>เพิ่ม budget MiTHChamp ฿1,300 → ฿1,700/วัน (+30%)</li>
+    <li>ทำ Creative brief สำหรับ Text/Image_60/40 v5-v7 (3 variations ใหม่)</li>
+    <li>Open Meta Opportunity Score → enable "Music auto-add" + "Reels PC vertical"</li>
+  </ul>
+
+  <h3>Wednesday 11 มิ.ย.</h3>
+  <ul class="checklist">
+    <li>เพิ่ม budget MiTHChamp ฿1,700 → ฿2,100/วัน</li>
+    <li>Launch 3 creative ใหม่ใน 60/40 campaign</li>
+    <li>Audit MiTHMeme_LAL1% audience size — เปิด LAL 2-3%</li>
+  </ul>
+
+  <h3>Thursday-Friday 12-13 มิ.ย.</h3>
+  <ul class="checklist">
+    <li>เพิ่ม budget เป็น ฿2,700/วัน</li>
+    <li>เปลี่ยน Live commerce objective จาก Awareness → Messages (Maximize Purchases through Messaging)</li>
+    <li>Refresh creative MiTHMeme (เพราะ 30d ROAS ตกจาก 13x → 3x)</li>
+  </ul>
+
+  <h3>Weekend 14-15 มิ.ย.</h3>
+  <ul class="checklist">
+    <li>Pause หรือลด budget Awareness_Contest (-60% เพราะ ROAS 0.23x)</li>
+    <li>Audit Week 1 results — check stop rules</li>
+    <li>Plan Week 2 creative testing</li>
+  </ul>
+</div>
+
+<div class="footer">
+  CuteBoy MKT · Playbook ฉบับ June 2026 · ข้อมูลจาก Meta Ads API · Generated by Cowork
+</div>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+</body>
+</html>

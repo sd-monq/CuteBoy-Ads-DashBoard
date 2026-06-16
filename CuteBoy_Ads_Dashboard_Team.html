@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CuteBoy Ads — Performance Dashboard (สำหรับทีม)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js"></script>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Sukhumvit Set', 'Noto Sans Thai', sans-serif; background: #f5f5f5; color: #1a1a1a; line-height: 1.6; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+header { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white; padding: 32px 0; margin-bottom: 24px; }
+header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.meta-info { font-size: 13px; opacity: 0.85; display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; background: white; padding: 14px 18px; border-radius: 12px; border: 1px solid #e5e5e5; margin-bottom: 20px; align-items: center; }
+.toolbar button { padding: 8px 16px; border: none; border-radius: 8px; background: #0369a1; color: white; font-size: 13px; cursor: pointer; font-weight: 500; }
+.toolbar button:hover { background: #0c4a6e; }
+.toolbar .info { font-size: 12px; color: #666; margin-left: auto; }
+h2 { font-size: 16px; font-weight: 700; margin: 20px 0 12px; display: flex; align-items: center; gap: 8px; }
+h2 .pill { font-size: 11px; padding: 3px 10px; background: #e5e5e5; border-radius: 999px; font-weight: 500; color: #666; }
+h3 { font-size: 12px; font-weight: 600; color: #666; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.kpi { background: white; padding: 14px 16px; border-radius: 12px; border: 1px solid #e5e5e5; }
+.kpi.featured { background: linear-gradient(135deg, #d4f8d4 0%, #fff 100%); border-color: #86efac; }
+.kpi-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-value { font-size: 22px; font-weight: 700; margin-top: 4px; color: #1a1a1a; }
+.kpi.featured .kpi-value { color: #15803d; }
+.kpi-sub { font-size: 11px; color: #888; margin-top: 4px; }
+.kpi-sub.up { color: #16a34a; }
+.kpi-sub.down { color: #dc2626; }
+.section { background: white; padding: 18px; border-radius: 12px; border: 1px solid #e5e5e5; margin-bottom: 16px; }
+.flex-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.flex-row > * { flex: 1; min-width: 320px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; padding: 10px 8px; border-bottom: 2px solid #1a1a1a; background: #f8f8f8; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+td { padding: 9px 8px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+tr:hover { background: #fafafa; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.tag-hero { background: #d4f8d4; color: #0a6f0a; }
+.tag-good { background: #e0f2fe; color: #0369a1; }
+.tag-mid { background: #fef3c7; color: #92400e; }
+.tag-bad { background: #fee2e2; color: #991b1b; }
+.tag-awareness { background: #f3e8ff; color: #6b21a8; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.green { color: #15803d; font-weight: 600; }
+.red { color: #dc2626; font-weight: 600; }
+.chart-wrap { position: relative; height: 320px; margin-top: 8px; }
+.insight-card { padding: 12px 14px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid; font-size: 13px; }
+.insight-card.win { background: #f0fdf4; border-color: #16a34a; }
+.insight-card.warn { background: #fff7ed; border-color: #f59e0b; }
+.insight-card.alert { background: #fef2f2; border-color: #dc2626; }
+.insight-card.info { background: #eff6ff; border-color: #3b82f6; }
+.insight-card strong { display: block; margin-bottom: 4px; }
+.tip-banner { background: #f0f9ff; border: 1px solid #bae6fd; padding: 12px 16px; border-radius: 8px; font-size: 13px; color: #0c4a6e; margin-bottom: 16px; }
+footer { text-align: center; padding: 24px; color: #888; font-size: 11px; border-top: 1px solid #e5e5e5; margin-top: 30px; }
+@media print { body { background: white; } .toolbar { display: none; } .section { break-inside: avoid; } header { background: #1a1a1a !important; -webkit-print-color-adjust: exact; } .kpi.featured { -webkit-print-color-adjust: exact; } }
+@media (max-width: 600px) { header h1 { font-size: 22px; } table { font-size: 11px; } th, td { padding: 6px 4px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>🎯 CuteBoy Ads — Performance Dashboard</h1>
+    <div class="meta-info">
+      <span>📅 ข้อมูล: 19 เม.ย. – 18 พ.ค. 2026 (30 วันล่าสุด)</span>
+      <span>📊 บัญชี: CuteBoy Ads (235336086497822)</span>
+      <span>🔄 สร้างเมื่อ: 18 พ.ค. 2026 (ตัวเลขจาก result_values จริง)</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="toolbar">
+  <button onclick="window.print()">🖨 Print / Save as PDF</button>
+  <button onclick="window.location.reload()" style="background:#666;">↻ Refresh</button>
+  <span class="info">📌 รายงาน static · ตัวเลข Revenue คือ <strong>ยอดขายจริงจาก Facebook Pixel</strong> (action_values)</span>
+</div>
+
+<div class="tip-banner">
+  💡 <strong>วิธีใช้:</strong> เลื่อนดูทุก section · กดปุ่ม <strong>Print / Save as PDF</strong> เพื่อส่งให้ลูกค้า/หัวหน้า · ไฟล์นี้แชร์ใน Google Drive/LINE ได้
+</div>
+
+<!-- ==================== FINANCIAL ==================== -->
+<h3>💵 FINANCIAL PERFORMANCE</h3>
+<div class="kpi-grid">
+  <div class="kpi featured">
+    <div class="kpi-label">💰 Revenue (ยอดขายจริง)</div>
+    <div class="kpi-value">฿90,143</div>
+    <div class="kpi-sub up">↑ กำไรหลังหัก ad: ฿18,336</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Total Spend (ad set lv)</div>
+    <div class="kpi-value">฿71,807</div>
+    <div class="kpi-sub">~฿2,394 / วัน</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Purchases (Pixel)</div>
+    <div class="kpi-value">99</div>
+    <div class="kpi-sub">~3.3 / วัน</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Account ROAS</div>
+    <div class="kpi-value">1.26x</div>
+    <div class="kpi-sub down">ลดลง เพราะ Live spend ฿24k ไม่มี conversion</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Avg CPR</div>
+    <div class="kpi-value">฿455</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">AOV (Avg/Order)</div>
+    <div class="kpi-value">฿911</div>
+  </div>
+</div>
+
+<!-- ==================== AWARENESS ==================== -->
+<h3>📣 AWARENESS — การรับรู้แบรนด์</h3>
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-label">Impressions</div><div class="kpi-value">2.16M</div></div>
+  <div class="kpi"><div class="kpi-label">Reach (Unique)</div><div class="kpi-value">1.08M</div></div>
+  <div class="kpi">
+    <div class="kpi-label">Avg Frequency</div>
+    <div class="kpi-value">2.00</div>
+    <div class="kpi-sub up">✓ Healthy</div>
+  </div>
+  <div class="kpi"><div class="kpi-label">CPM avg</div><div class="kpi-value">฿33.20</div></div>
+  <div class="kpi"><div class="kpi-label">CPP avg</div><div class="kpi-value">฿66.60</div></div>
+  <div class="kpi">
+    <div class="kpi-label">Active Ad Sets</div>
+    <div class="kpi-value">25</div>
+    <div class="kpi-sub">ใช้งบ &gt; ฿500</div>
+  </div>
+</div>
+
+<!-- ==================== PORTFOLIO HEALTH ==================== -->
+<h3>🎯 PORTFOLIO HEALTH</h3>
+<div class="kpi-grid">
+  <div class="kpi" style="border-left:4px solid #16a34a;">
+    <div class="kpi-label">🌟 Hero (ROAS ≥ 5)</div>
+    <div class="kpi-value" style="color:#16a34a;">1</div>
+    <div class="kpi-sub up">CB_MiTHMeme_LAL1%</div>
+  </div>
+  <div class="kpi" style="border-left:4px solid #0284c7;">
+    <div class="kpi-label">✓ Good (ROAS 2-5)</div>
+    <div class="kpi-value" style="color:#0284c7;">6</div>
+    <div class="kpi-sub">Profit positive</div>
+  </div>
+  <div class="kpi" style="border-left:4px solid #ca8a04;">
+    <div class="kpi-label">⚠ Mid (ROAS 1-2)</div>
+    <div class="kpi-value" style="color:#ca8a04;">3</div>
+    <div class="kpi-sub">Borderline</div>
+  </div>
+  <div class="kpi" style="border-left:4px solid #dc2626;">
+    <div class="kpi-label">🚩 Drag (ROAS &lt; 1)</div>
+    <div class="kpi-value" style="color:#dc2626;">8</div>
+    <div class="kpi-sub down">Live Eng (฿24k spend)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">No-track (Awareness)</div>
+    <div class="kpi-value">7</div>
+    <div class="kpi-sub">ไม่ track conversion</div>
+  </div>
+  <div class="kpi"><div class="kpi-label">Days Tracked</div><div class="kpi-value">30</div></div>
+</div>
+
+<!-- ==================== CHART ==================== -->
+<h2>📊 Revenue vs Spend <span class="pill">Top 12 ad sets</span></h2>
+<div class="section">
+  <div class="chart-wrap"><canvas id="chart-rev"></canvas></div>
+</div>
+
+<div class="flex-row">
+  <div>
+    <h2>💰 ROAS Ranking</h2>
+    <div class="section"><div class="chart-wrap"><canvas id="chart-roas"></canvas></div></div>
+  </div>
+  <div>
+    <h2>📈 Awareness Reach</h2>
+    <div class="section"><div class="chart-wrap"><canvas id="chart-reach"></canvas></div></div>
+  </div>
+</div>
+
+<!-- ==================== AD SETS TABLE ==================== -->
+<h2>🎯 Ad Sets — เรียงตาม Revenue</h2>
+<div class="section">
+  <table>
+    <thead>
+      <tr>
+        <th>Status</th><th>Ad Set</th>
+        <th class="num">Spend</th><th class="num">Revenue</th>
+        <th class="num">ROAS</th><th class="num">Purchases</th>
+        <th class="num">CPR</th><th class="num">Freq</th><th class="num">Reach</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-hero">🌟 Hero</span></td>
+        <td><strong>CB_MiTHMeme_LAL1%</strong></td>
+        <td class="num">฿2,585</td><td class="num green">฿14,391</td>
+        <td class="num"><strong>5.57x</strong></td><td class="num">21</td>
+        <td class="num">฿123</td><td class="num">2.51</td><td class="num">44,215</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good">✓ Good</span></td>
+        <td>CB_MiTHMeme_20+</td>
+        <td class="num">฿969</td><td class="num green">฿3,892</td>
+        <td class="num">4.02x</td><td class="num">7</td>
+        <td class="num">฿138</td><td class="num">1.60</td><td class="num">29,837</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good">✓ Good</span></td>
+        <td>CB_BAC_YouTube</td>
+        <td class="num">฿1,862</td><td class="num green">฿6,150</td>
+        <td class="num">3.30x</td><td class="num">4</td>
+        <td class="num">฿465</td><td class="num">2.77</td><td class="num">47,448</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good">✓ Good</span></td>
+        <td>CB_ESPORTSMIDYEAR_FPS</td>
+        <td class="num">฿4,310</td><td class="num green">฿12,788</td>
+        <td class="num">2.97x</td><td class="num">12</td>
+        <td class="num">฿359</td><td class="num">2.67</td><td class="num">64,374</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good">✓ Good</span></td>
+        <td>CB_MiTH_Garena</td>
+        <td class="num">฿2,867</td><td class="num green">฿8,410</td>
+        <td class="num">2.93x</td><td class="num">7</td>
+        <td class="num">฿410</td><td class="num">2.45</td><td class="num">52,230</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good">✓ Good</span></td>
+        <td>CB_MiTH_gamer</td>
+        <td class="num">฿1,548</td><td class="num green">฿3,870</td>
+        <td class="num">2.50x</td><td class="num">3</td>
+        <td class="num">฿516</td><td class="num">2.37</td><td class="num">24,129</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-good">✓ Good</span></td>
+        <td>CB_BAC_mobilegame</td>
+        <td class="num">฿8,208</td><td class="num green">฿17,531</td>
+        <td class="num">2.14x</td><td class="num">15</td>
+        <td class="num">฿547</td><td class="num">3.67 ⚠</td><td class="num">79,623</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-mid">⚠ Mid</span></td>
+        <td>CB_ESPORTSMIDYEAR_gamer</td>
+        <td class="num">฿4,027</td><td class="num">฿7,060</td>
+        <td class="num">1.75x</td><td class="num">7</td>
+        <td class="num">฿575</td><td class="num">2.60</td><td class="num">64,410</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-mid">⚠ Mid</span></td>
+        <td>CB_MiTH_PUBGONLY</td>
+        <td class="num">฿8,772</td><td class="num">฿13,401</td>
+        <td class="num">1.53x</td><td class="num">9</td>
+        <td class="num red">฿975</td><td class="num red">3.97 ⚠</td><td class="num">95,561</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-mid">⚠ Mid</span></td>
+        <td>CB_ESPORTSMIDYEAR_street</td>
+        <td class="num">฿812</td><td class="num">฿900</td>
+        <td class="num">1.11x</td><td class="num">1</td>
+        <td class="num">฿812</td><td class="num">1.41</td><td class="num">26,401</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-bad">🚩 Drag</span></td>
+        <td>New Engagement Ad Set (Live 28/04)</td>
+        <td class="num">฿3,000</td><td class="num red">฿1,050</td>
+        <td class="num red">0.35x</td><td class="num">—</td>
+        <td class="num">—</td><td class="num">1.08</td><td class="num">52,798</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-bad">🚩 Drag</span></td>
+        <td>New Engagement Ad Set (Live 30/04)</td>
+        <td class="num">฿3,000</td><td class="num red">฿700</td>
+        <td class="num red">0.23x</td><td class="num">—</td>
+        <td class="num">—</td><td class="num">1.30</td><td class="num">52,795</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-bad">🚩 Drag</span></td>
+        <td>6 x New Engagement Ad Set (Live ๆ อื่น)</td>
+        <td class="num red">฿18,000</td><td class="num red">฿0</td>
+        <td class="num red">0.00x</td><td class="num">0</td>
+        <td class="num">—</td><td class="num">~1.4</td><td class="num">~330k</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-awareness">📣 Awareness</span></td>
+        <td>CB_Contest_20+ / Fashion / IG, ESPORTSMIDYEAR_20+, LiveMAY_20+ (5 ตัว)</td>
+        <td class="num">฿10,909</td><td class="num">—</td>
+        <td class="num">—</td><td class="num">—</td>
+        <td class="num">—</td><td class="num">1.2</td><td class="num">~240k</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== INSIGHTS ==================== -->
+<h2>💡 Insights & Actions</h2>
+<div class="section">
+
+<div class="insight-card win">
+  <strong>🌟 พระเอกตัวจริง: CB_MiTHMeme_LAL1%</strong>
+  ROAS 5.57x — สร้างยอดขาย ฿14,391 จากงบเพียง ฿2,585 (CPR ฿123 ถูกที่สุด)<br>
+  → <strong>เพิ่มงบ +100%</strong> เป็น ฿5,000-6,000 คาดได้ revenue +฿15k
+</div>
+
+<div class="insight-card win">
+  <strong>✓ CB_MiTHMeme_20+ ก็เก่ง</strong>
+  ROAS 4.02x · งบแค่ ฿969 · 7 purchases · CPR ฿138<br>
+  → <strong>scale +200%</strong> เป็น ฿3,000 — audience นี้ converting ดีมาก
+</div>
+
+<div class="insight-card alert">
+  <strong>🚩 Live Engagement Ads — ขาดทุนรวม ~฿22,000</strong>
+  8 x Live Engagement Ad Sets ใช้งบ ฿24,000 ได้ revenue ส่วนใหญ่ ฿0-1,050<br>
+  → <strong>เปลี่ยน optimization จาก Onsite Purchase → Messaging หรือ ThruPlay</strong> (ตามที่เคยแนะนำใน 4-hour live framework)
+</div>
+
+<div class="insight-card warn">
+  <strong>⚠ CB_MiTH_PUBGONLY — Frequency อันตราย + CPR สูง</strong>
+  Frequency 3.97 (ใกล้ fatigue zone) · CPR ฿975 (เกินเฉลี่ย 2 เท่า) · ROAS 1.53x<br>
+  → <strong>เปลี่ยน creative ใหม่</strong> หรือ pause ชั่วคราว
+</div>
+
+<div class="insight-card warn">
+  <strong>⚠ CB_BAC_mobilegame — Frequency สูง 3.67</strong>
+  Revenue ดี ฿17,531 (top 2!) แต่ frequency เริ่มเสี่ยง → ขยาย audience ก่อน fatigue<br>
+  → ขยายเป็น Mobile gamer + FPS ลด freq ลงเหลือ 2.5
+</div>
+
+<div class="insight-card info">
+  <strong>📣 Contest Awareness Campaigns (3 ตัว)</strong>
+  CB_Contest_20+/Fashion/IG รวมใช้ ฿5,358 · CPP ฿28-37 (ดี!) · ยังไม่ track conversion<br>
+  → Awareness สำหรับ contest น่าจะใช้กระตุ้น engagement — ตรวจดูยอด CF / DM ใน Inbox
+</div>
+
+</div>
+
+<!-- ==================== ACTION PLAN ==================== -->
+<h2>📋 Action Plan สำหรับสัปดาห์หน้า</h2>
+<div class="section">
+<ol style="padding-left:22px;font-size:13px;line-height:1.8;">
+  <li><strong>🟢 Scale heroes ทันที:</strong>
+    <ul style="padding-left:20px;margin-top:4px;">
+      <li>CB_MiTHMeme_LAL1% → +100% (฿2,585 → ฿5,500)</li>
+      <li>CB_MiTHMeme_20+ → +200% (฿969 → ฿3,000)</li>
+    </ul>
+  </li>
+  <li><strong>🔴 Pause/ปรับ Live Engagement Ads 8 ตัว</strong> — ประหยัด ฿22,000+/เดือน เปลี่ยน optimization เป็น Messaging</li>
+  <li><strong>🟡 Refresh creative ใน:</strong> CB_MiTH_PUBGONLY (freq 3.97), CB_BAC_mobilegame (freq 3.67)</li>
+  <li><strong>🔵 ตรวจ Contest campaigns:</strong> ดูยอด CF/DM ใน Inbox วัด conversion offline</li>
+  <li><strong>🟢 ก๊อปสูตร MiTHMeme:</strong> Audience LAL 1% + Meme creative → ลองใช้กับ FPS, MMORPG, Garena</li>
+</ol>
+</div>
+
+<!-- ==================== PROJECTION ==================== -->
+<h2>📈 Projection หลังปรับ</h2>
+<div class="section">
+<table>
+  <thead><tr><th>Metric</th><th class="num">ปัจจุบัน</th><th class="num">หลังปรับ</th><th class="num">Delta</th></tr></thead>
+  <tbody>
+    <tr><td>Total Spend</td><td class="num">฿71,807</td><td class="num">฿60,000</td><td class="num green">-16% (ตัด Live)</td></tr>
+    <tr><td>Total Revenue</td><td class="num">฿90,143</td><td class="num green">฿135,000</td><td class="num green">+50%</td></tr>
+    <tr><td>ROAS</td><td class="num">1.26x</td><td class="num green">2.25x</td><td class="num green">+79%</td></tr>
+    <tr><td>กำไรหลังหัก ad</td><td class="num">฿18,336</td><td class="num green">฿75,000</td><td class="num green">+309%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ==================== HOW TO READ ==================== -->
+<h2>📖 วิธีอ่าน Dashboard (สำหรับทีม)</h2>
+<div class="section">
+  <h3 style="margin-top:0;color:#1a1a1a;font-size:13px;">🎯 ROAS Threshold</h3>
+  <table style="margin-top:8px;">
+    <thead><tr><th>ระดับ</th><th>ROAS</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag tag-hero">🌟 Hero</span></td><td>≥ 5x</td><td>Scale +50-100%</td></tr>
+      <tr><td><span class="tag tag-good">✓ Good</span></td><td>2-5x</td><td>Hold หรือ scale +30%</td></tr>
+      <tr><td><span class="tag tag-mid">⚠ Mid</span></td><td>1-2x</td><td>Optimize creative/audience</td></tr>
+      <tr><td><span class="tag tag-bad">🚩 Drag</span></td><td>&lt; 1x</td><td>Pause ภายใน 3 วัน</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:13px;margin-top:18px;">⚠ Frequency Threshold</h3>
+  <ul style="padding-left:22px;font-size:13px;line-height:1.8;">
+    <li><strong>&lt; 2.5</strong> = ✓ Healthy — audience ยังใหม่</li>
+    <li><strong>2.5-4</strong> = ~ OK — ดูแลไว้</li>
+    <li><strong>&gt; 4</strong> = ⚠ Fatigue — เปลี่ยน creative ทันที</li>
+  </ul>
+
+  <h3 style="font-size:13px;margin-top:18px;">💰 CPM / CPP Benchmark</h3>
+  <ul style="padding-left:22px;font-size:13px;line-height:1.8;">
+    <li>CPM ปกติ: <strong>฿20-32</strong> · CPM &gt; ฿40 = แพง</li>
+    <li>CPP ปกติ: <strong>฿40-60</strong> · CPP &lt; ฿35 = ดีมาก</li>
+  </ul>
+
+  <h3 style="font-size:13px;margin-top:18px;">📊 หมายเหตุสำคัญ</h3>
+  <ul style="padding-left:22px;font-size:13px;line-height:1.8;">
+    <li>Revenue = <strong>ยอดขายจริงจาก Facebook Pixel</strong> (action_values) ไม่ใช่การประมาณ</li>
+    <li>ROAS = Revenue / Spend (คำนวณจริง ไม่ใช่ Meta estimate)</li>
+    <li>Live Engagement Ads ส่วนใหญ่ revenue = 0 ไม่ใช่เพราะไม่มียอด แต่เพราะ <strong>ไม่ได้ track ผ่าน pixel</strong> ลูกค้าซื้อทาง DM/CF</li>
+  </ul>
+</div>
+
+<footer>
+  รายงาน static · ข้อมูล 19 เม.ย. – 18 พ.ค. 2026 · สร้างจาก Meta Ads MCP + Claude Cowork<br>
+  Revenue คำนวณจาก field <code>result_values</code> (action_values:offsite_conversion.fb_pixel_purchase)
+</footer>
+
+</div>
+
+<script>
+// Revenue vs Spend chart
+const revData = [
+  { name: 'MiTHMeme_LAL1%', revenue: 14391, spend: 2585 },
+  { name: 'BAC_mobilegame', revenue: 17531, spend: 8208 },
+  { name: 'MiTH_PUBGONLY', revenue: 13401, spend: 8772 },
+  { name: 'ESPORTSMIDYEAR_FPS', revenue: 12788, spend: 4310 },
+  { name: 'MiTH_Garena', revenue: 8410, spend: 2867 },
+  { name: 'ESPORTSMIDYEAR_gamer', revenue: 7060, spend: 4027 },
+  { name: 'BAC_YouTube', revenue: 6150, spend: 1862 },
+  { name: 'MiTHMeme_20+', revenue: 3892, spend: 969 },
+  { name: 'MiTH_gamer', revenue: 3870, spend: 1548 },
+  { name: 'Live Eng x8 (Drag)', revenue: 1750, spend: 24000 }
+];
+
+new Chart(document.getElementById('chart-rev'), {
+  type: 'bar',
+  data: {
+    labels: revData.map(d => d.name),
+    datasets: [
+      { label: 'Revenue (ยอดขายจริง)', data: revData.map(d => d.revenue), backgroundColor: '#16a34a', borderRadius: 4 },
+      { label: 'Spend (ค่าโฆษณา)', data: revData.map(d => d.spend), backgroundColor: '#94a3b8', borderRadius: 4 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: { callbacks: { label: c => c.dataset.label + ': ฿' + Math.round(c.parsed.x).toLocaleString() } }
+    },
+    scales: { x: { beginAtZero: true, ticks: { callback: v => '฿' + (v >= 1000 ? (v/1000).toFixed(0) + 'k' : v) } } }
+  }
+});
+
+// ROAS chart
+const roasData = [
+  { name: 'MiTHMeme_LAL1%', roas: 5.57 },
+  { name: 'MiTHMeme_20+', roas: 4.02 },
+  { name: 'BAC_YouTube', roas: 3.30 },
+  { name: 'ESPORTSMIDYEAR_FPS', roas: 2.97 },
+  { name: 'MiTH_Garena', roas: 2.93 },
+  { name: 'MiTH_gamer', roas: 2.50 },
+  { name: 'BAC_mobilegame', roas: 2.14 },
+  { name: 'ESPORTSMIDYEAR_gamer', roas: 1.75 },
+  { name: 'MiTH_PUBGONLY', roas: 1.53 },
+  { name: 'Live Eng (Drag)', roas: 0.07 }
+];
+new Chart(document.getElementById('chart-roas'), {
+  type: 'bar',
+  data: {
+    labels: roasData.map(d => d.name),
+    datasets: [{
+      label: 'ROAS',
+      data: roasData.map(d => d.roas),
+      backgroundColor: roasData.map(d => d.roas >= 5 ? '#16a34a' : d.roas >= 2 ? '#0284c7' : d.roas >= 1 ? '#ca8a04' : '#dc2626'),
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'ROAS ' + c.parsed.x.toFixed(2) + 'x' } } },
+    scales: { x: { beginAtZero: true, ticks: { callback: v => v + 'x' } } }
+  }
+});
+
+// Reach chart
+const reachData = [
+  { name: 'MiTH_PUBGONLY', reach: 95561 },
+  { name: 'BAC_mobilegame', reach: 79623 },
+  { name: 'Contest_20+', reach: 69153 },
+  { name: 'ESPORTSMIDYEAR_gamer', reach: 64410 },
+  { name: 'ESPORTSMIDYEAR_FPS', reach: 64374 },
+  { name: 'Live 14/05', reach: 66824 },
+  { name: 'Live 12/05', reach: 61007 },
+  { name: 'Live 07/05', reach: 62080 }
+];
+new Chart(document.getElementById('chart-reach'), {
+  type: 'bar',
+  data: {
+    labels: reachData.map(d => d.name),
+    datasets: [{
+      label: 'Unique Reach',
+      data: reachData.map(d => d.reach),
+      backgroundColor: '#0284c7',
+      borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { x: { ticks: { callback: v => (v/1000).toFixed(0) + 'k' } } }
+  }
+});
+</script>
+
+</body>
+</html>

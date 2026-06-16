@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CuteBoy Ads — Performance Report (11 พ.ค. 2026)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js"></script>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Sukhumvit Set', 'Noto Sans Thai', sans-serif;
+  background: #f5f5f5; color: #1a1a1a; line-height: 1.6;
+  padding: 0;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white; padding: 28px 0; margin: -24px -20px 24px;
+}
+header .wrap { padding-top: 0; padding-bottom: 0; }
+h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+.meta-info {
+  font-size: 13px; opacity: 0.85; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;
+}
+.meta-info span { display: flex; align-items: center; gap: 4px; }
+h2 {
+  font-size: 18px; font-weight: 600; margin: 24px 0 12px;
+  padding-bottom: 8px; border-bottom: 2px solid #1a1a1a;
+}
+h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: #444; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.kpi {
+  background: white; padding: 16px; border-radius: 12px;
+  border: 1px solid #e5e5e5;
+}
+.kpi-label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+.kpi-value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.kpi.revenue { background: linear-gradient(135deg, #d4f8d4 0%, #fff 100%); border-color: #86efac; }
+.kpi.revenue .kpi-value { color: #15803d; }
+.kpi.profit-sub { font-size: 11px; color: #16a34a; margin-top: 4px; }
+.section {
+  background: white; border-radius: 12px; border: 1px solid #e5e5e5;
+  padding: 20px; margin-bottom: 16px;
+}
+table {
+  width: 100%; border-collapse: collapse; font-size: 12px;
+}
+th {
+  text-align: left; padding: 10px 8px; border-bottom: 2px solid #1a1a1a;
+  background: #f8f8f8; font-weight: 600; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+td { padding: 10px 8px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+tr:hover { background: #fafafa; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.tag-hero { background: #d4f8d4; color: #0a6f0a; }
+.tag-good { background: #e0f2fe; color: #0369a1; }
+.tag-mid { background: #fef3c7; color: #92400e; }
+.tag-bad { background: #fee2e2; color: #991b1b; }
+.tag-neutral { background: #f1f1f1; color: #555; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+.green { color: #15803d; font-weight: 600; }
+.red { color: #dc2626; font-weight: 600; }
+.chart-wrap { position: relative; height: 320px; margin: 12px 0; }
+.insight-card {
+  padding: 12px 14px; border-radius: 8px; margin-bottom: 10px;
+  border-left: 4px solid;
+}
+.insight-card.win { background: #f0fdf4; border-color: #16a34a; }
+.insight-card.warn { background: #fff7ed; border-color: #f59e0b; }
+.insight-card.alert { background: #fef2f2; border-color: #dc2626; }
+.insight-card strong { display: block; margin-bottom: 4px; }
+.print-note {
+  background: #fef3c7; border: 1px solid #fcd34d; padding: 10px;
+  border-radius: 8px; font-size: 12px; color: #78350f; margin-bottom: 16px;
+}
+footer {
+  text-align: center; padding: 20px; color: #888; font-size: 11px;
+  border-top: 1px solid #e5e5e5; margin-top: 24px;
+}
+@media print {
+  body { background: white; }
+  .print-note { display: none; }
+  .section { break-inside: avoid; box-shadow: none; }
+}
+@media (max-width: 600px) {
+  h1 { font-size: 20px; }
+  table { font-size: 11px; }
+  th, td { padding: 6px 4px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>🎯 CuteBoy Ads — Performance Report</h1>
+    <div class="meta-info">
+      <span>📅 ข้อมูล: 11 เม.ย. – 10 พ.ค. 2026 (30 วัน)</span>
+      <span>📊 บัญชี: CuteBoy Ads (235336086497822)</span>
+      <span>🔄 สร้างเมื่อ: 11 พ.ค. 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="print-note">
+  📌 <strong>หมายเหตุ:</strong> รายงานนี้เป็น snapshot ข้อมูล ณ วันที่สร้าง — ไม่อัพเดทอัตโนมัติ
+  สำหรับข้อมูล real-time ให้ใช้ Dashboard ใน Cowork sidebar
+</div>
+
+<h2>📊 KPI ภาพรวมบัญชี</h2>
+<div class="kpi-grid">
+  <div class="kpi revenue">
+    <div class="kpi-label">💰 Revenue (ยอดขาย)</div>
+    <div class="kpi-value">฿394,562</div>
+    <div class="profit-sub">↑ กำไรหลังหัก ad: ฿322,142</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Total Spend</div>
+    <div class="kpi-value">฿72,420</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Purchases</div>
+    <div class="kpi-value">165</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Account ROAS</div>
+    <div class="kpi-value">5.45x</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">Avg CPR</div>
+    <div class="kpi-value">฿439</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-label">AOV</div>
+    <div class="kpi-value">฿2,391</div>
+  </div>
+</div>
+
+<h2>📁 Campaigns — สรุประดับแคมเปญ (Top 12)</h2>
+<div class="section">
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>Campaign</th>
+      <th class="num">Spend</th>
+      <th class="num">Revenue</th>
+      <th class="num">Purchases</th>
+      <th class="num">CPR</th>
+      <th class="num">ROAS</th>
+      <th class="num">CTR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="tag tag-hero">🌟 Hero</span></td>
+      <td>Meta_conversion_CC26-RGNR-JSBR_Text/Image</td>
+      <td class="num">฿14,964</td>
+      <td class="num green">฿145,899</td>
+      <td class="num">41</td>
+      <td class="num">฿365</td>
+      <td class="num"><strong>9.75x</strong></td>
+      <td class="num">2.12%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-good">✓ Good</span></td>
+      <td>Meta_conversion_MI26-MISM-JSBL_Text/Image</td>
+      <td class="num">฿20,201</td>
+      <td class="num green">฿82,217</td>
+      <td class="num">47</td>
+      <td class="num">฿430</td>
+      <td class="num"><strong>4.07x</strong></td>
+      <td class="num">1.49%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-good">✓ Good</span></td>
+      <td>Meta_convertion_Market_Text/Image</td>
+      <td class="num">฿231</td>
+      <td class="num green">฿981</td>
+      <td class="num">1</td>
+      <td class="num">฿231</td>
+      <td class="num"><strong>4.25x</strong></td>
+      <td class="num">2.02%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-good">✓ Good</span></td>
+      <td>Meta_conversion_BT26-SM26-JSPK_Text/Image</td>
+      <td class="num">฿10,215</td>
+      <td class="num green">฿36,365</td>
+      <td class="num">21</td>
+      <td class="num">฿486</td>
+      <td class="num"><strong>3.56x</strong></td>
+      <td class="num">1.40%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-good">✓ Good</span></td>
+      <td>Meta_awereness_Live_07/05/2026_SalesPromotion</td>
+      <td class="num">฿3,000</td>
+      <td class="num green">฿8,220</td>
+      <td class="num">7</td>
+      <td class="num">฿429</td>
+      <td class="num"><strong>2.74x</strong></td>
+      <td class="num">1.76%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-mid">⚠ Mid</span></td>
+      <td>Meta_conversion_BT26-SM26-JSPK_Text/Image - Copy</td>
+      <td class="num">฿2,264</td>
+      <td class="num green">฿6,159</td>
+      <td class="num">4</td>
+      <td class="num">฿566</td>
+      <td class="num">2.72x</td>
+      <td class="num">1.39%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-mid">⚠ Mid</span></td>
+      <td>Meta_conversion_Text/Image_ESPORTSMIDYEAR</td>
+      <td class="num">฿3,717</td>
+      <td class="num green">฿8,624</td>
+      <td class="num">7</td>
+      <td class="num">฿531</td>
+      <td class="num">2.32x</td>
+      <td class="num">4.44%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-mid">⚠ Mid</span></td>
+      <td>Meta_awereness_Live_28/04/2026 Game</td>
+      <td class="num">฿941</td>
+      <td class="num">฿1,195</td>
+      <td class="num">1</td>
+      <td class="num">฿941</td>
+      <td class="num">1.27x</td>
+      <td class="num">1.37%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-bad">🚩 Drag</span></td>
+      <td>Meta_awereness_Live_05/05/2026_SalesPromotion</td>
+      <td class="num">฿3,000</td>
+      <td class="num red">฿2,940</td>
+      <td class="num">0</td>
+      <td class="num">—</td>
+      <td class="num red">0.98x</td>
+      <td class="num">1.69%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-bad">🚩 Drag</span></td>
+      <td>Meta_awereness_Live_30/04/2026</td>
+      <td class="num">฿3,000</td>
+      <td class="num red">฿2,640</td>
+      <td class="num">1</td>
+      <td class="num">฿3,000</td>
+      <td class="num red">0.88x</td>
+      <td class="num">2.00%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-bad">🚩 Drag</span></td>
+      <td>Meta_awereness_Live_28/04/2026</td>
+      <td class="num">฿3,000</td>
+      <td class="num red">฿1,050</td>
+      <td class="num">1</td>
+      <td class="num">฿3,000</td>
+      <td class="num red">0.35x</td>
+      <td class="num">1.18%</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-bad">🚩 Drag</span></td>
+      <td>Meta_awereness_Live_29/04/2026</td>
+      <td class="num">฿3,000</td>
+      <td class="num red">฿540</td>
+      <td class="num">0</td>
+      <td class="num">—</td>
+      <td class="num red">0.18x</td>
+      <td class="num">1.42%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>📊 Revenue vs Spend — Top 6 Campaigns</h2>
+<div class="section">
+  <div class="chart-wrap"><canvas id="chart-revenue"></canvas></div>
+</div>
+
+<h2>💡 Insights & Actions</h2>
+
+<div class="insight-card win">
+  <strong>🌟 Top Hero: Meta_conversion_CC26-RGNR-JSBR_Text/Image</strong>
+  ROAS 9.75x สร้างยอดขาย ฿145,899 จากงบ ฿14,964 — กำไรสุทธิ ฿130,935 (เพิ่มงบ +50%)
+</div>
+
+<div class="insight-card win">
+  <strong>✓ Top Volume: Meta_conversion_MI26-MISM-JSBL_Text/Image</strong>
+  ใช้งบสูงสุด ฿20,201 ได้ purchases 47 — ROAS 4.07x ยังคุ้ม แต่ CPR สูง ฿430 ลองดู ad set ที่ฉุดอยู่
+</div>
+
+<div class="insight-card alert">
+  <strong>🚩 Drag Alert: Live Campaigns 4 ตัว ROAS &lt; 1x</strong>
+  รวมใช้งบ ฿12,000 ได้ยอดขายแค่ ฿7,170 → <strong>ขาดทุนสุทธิ ฿4,830</strong>
+  <br>• Live 29/04 (ROAS 0.18x) • Live 28/04 (0.35x) • Live 30/04 (0.88x) • Live 05/05 (0.98x)
+  <br>เปลี่ยน optimization จาก Onsite Conversion → Messaging หรือ ThruPlay
+</div>
+
+<div class="insight-card warn">
+  <strong>⚠ ESPORTSMIDYEAR — CTR ดีเยี่ยม แต่ Landing Page ฉุด</strong>
+  CTR 4.44% สูงมาก แต่ ROAS แค่ 2.32x — View Content → Add to Cart drop 95%
+  <br>ปัญหาอยู่ที่หน้าสินค้า ไม่ใช่ creative — แก้ landing page เพิ่ม social proof + size chart
+</div>
+
+<h2>🎯 Action Plan — สัปดาห์หน้า</h2>
+<div class="section">
+<ol style="padding-left: 20px; font-size: 13px;">
+  <li style="margin-bottom: 8px;"><strong>ปิดทันที (วันนี้):</strong> 4 Live campaigns ที่ ROAS &lt; 1x ประหยัด ฿12,000/30 วัน</li>
+  <li style="margin-bottom: 8px;"><strong>เพิ่มงบ +50%:</strong> CC26-RGNR-JSBR (ROAS 9.75x) จาก ฿15k → ฿22k คาดได้ revenue เพิ่ม ฿70k</li>
+  <li style="margin-bottom: 8px;"><strong>เพิ่มงบ +30%:</strong> MI26-MISM-JSBL จาก ฿20k → ฿26k</li>
+  <li style="margin-bottom: 8px;"><strong>แก้ Landing Page ESPORTSMIDYEAR:</strong> เพิ่ม product gallery, size chart, social proof, sticky ATC button</li>
+  <li style="margin-bottom: 8px;"><strong>สร้าง Custom Audiences:</strong> CB_HOT_ATC_NoPurchase_14d, CB_WARM_VC_NoATC_30d (ใช้ retargeting)</li>
+  <li style="margin-bottom: 8px;"><strong>สร้าง Lookalike:</strong> LAL_1pct_Purchasers_TH จาก seed 165 purchasers (window 90 วัน)</li>
+  <li style="margin-bottom: 8px;"><strong>ปรับ Live Ads:</strong> เปลี่ยน optimization เป็น Messaging หรือ ThruPlay, แยก pre-live / live / post-live ad set</li>
+</ol>
+</div>
+
+<h2>📈 ประมาณการณ์เดือนหน้า (หลังปรับ)</h2>
+<div class="section">
+<table>
+  <thead>
+    <tr>
+      <th>Metric</th>
+      <th class="num">ปัจจุบัน (30 วัน)</th>
+      <th class="num">หลังปรับ (เป้า 30 วัน)</th>
+      <th class="num">Delta</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Total Spend</td><td class="num">฿72,420</td><td class="num">฿85,000</td><td class="num green">+17%</td></tr>
+    <tr><td>Total Purchases</td><td class="num">165</td><td class="num">240</td><td class="num green">+45%</td></tr>
+    <tr><td>Account ROAS</td><td class="num">5.45x</td><td class="num">7.5x</td><td class="num green">+38%</td></tr>
+    <tr><td>Revenue (ยอดขาย)</td><td class="num">฿394,562</td><td class="num green">฿637,500</td><td class="num green">+62%</td></tr>
+    <tr><td>กำไรหลังหัก ad</td><td class="num">฿322,142</td><td class="num green">฿552,500</td><td class="num green">+71%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<footer>
+  รายงานนี้สร้างโดย CuteBoy MKT Team · ข้อมูลจาก Meta Ads · 11 พ.ค. 2026
+</footer>
+
+</div>
+
+<script>
+const data = [
+  { name: 'CC26-RGNR-JSBR', revenue: 145899, spend: 14964 },
+  { name: 'MI26-MISM-JSBL', revenue: 82217, spend: 20201 },
+  { name: 'BT26-SM26-JSPK', revenue: 36365, spend: 10215 },
+  { name: 'ESPORTSMIDYEAR', revenue: 8624, spend: 3717 },
+  { name: 'Live 07/05', revenue: 8220, spend: 3000 },
+  { name: 'BT26-SM26 Copy', revenue: 6159, spend: 2264 }
+];
+
+new Chart(document.getElementById('chart-revenue'), {
+  type: 'bar',
+  data: {
+    labels: data.map(d => d.name),
+    datasets: [
+      {
+        label: 'Revenue (ยอดขาย)',
+        data: data.map(d => d.revenue),
+        backgroundColor: '#16a34a',
+        borderRadius: 4
+      },
+      {
+        label: 'Spend (ค่าโฆษณา)',
+        data: data.map(d => d.spend),
+        backgroundColor: '#94a3b8',
+        borderRadius: 4
+      }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'top', labels: { font: { size: 12 }, boxWidth: 14 } },
+      tooltip: {
+        callbacks: { label: (ctx) => ctx.dataset.label + ': ฿' + Math.round(ctx.parsed.x).toLocaleString() }
+      }
+    },
+    scales: {
+      x: {
+        beginAtZero: true,
+        ticks: { callback: (v) => '฿' + (v >= 1000 ? (v/1000).toFixed(0) + 'k' : v) }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
